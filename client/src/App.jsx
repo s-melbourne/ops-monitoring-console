@@ -47,7 +47,8 @@ function readRouteFromLocation() {
 
 function classifyDeviceType(host) {
   const name = `${host.name || host.host || ''}`.toLowerCase();
-  const groupsText = (host.groups || []).map(g => (g.name || '').toLowerCase()).join(' ');
+  const hostGroups = Array.isArray(host.groups) ? host.groups : [];
+  const groupsText = hostGroups.map(g => (g?.name || '').toLowerCase()).join(' ');
 
   // Jamf-managed Apple devices (iPads, iPhones, macOS) or hosts with 'jamf' in the host string/groups
   if (/(jamf|ipad|iphone|ipados|ios|tablet|mobile)/.test(name) || /(jamf|ipad|tablet|mobile|ios|iphone)/.test(groupsText)) return 'jamf';
@@ -188,7 +189,8 @@ function jamfGroupsFromField(entity) {
       .filter(Boolean);
   }
 
-  const fallback = (entity.groups || []).map(group => (group?.name || '').trim()).filter(Boolean);
+  const fallbackGroups = Array.isArray(entity.groups) ? entity.groups : [];
+  const fallback = fallbackGroups.map(group => (group?.name || '').trim()).filter(Boolean);
   return fallback.length > 0 ? fallback : ['Ungrouped'];
 }
 
@@ -220,7 +222,8 @@ function jamfStatusLabel(status) {
 }
 
 function nonJamfGroupNames(entity) {
-  const names = (entity.groups || []).map(group => (group?.name || '').trim()).filter(Boolean);
+  const groupList = Array.isArray(entity.groups) ? entity.groups : [];
+  const names = groupList.map(group => (group?.name || '').trim()).filter(Boolean);
   return names.length > 0 ? names : ['Ungrouped'];
 }
 
@@ -329,7 +332,7 @@ export default function App() {
   const hostsById = useMemo(() => Object.fromEntries((Array.isArray(hosts) ? hosts : []).map(h => [h.hostid, h])), [hosts]);
 
   const incidents = useMemo(() => {
-    return alerts.map(alert => {
+    return (Array.isArray(alerts) ? alerts : []).map(alert => {
       const severity = SEVERITY_LABELS[String(alert.severity)] || 'not-classified';
       const resolvedHostId = String(alert.hostid || alert.hosts?.[0]?.hostid || alert.objectid || '');
       const host = hostsById[resolvedHostId] || null;
@@ -361,7 +364,7 @@ export default function App() {
   }, [incidents]);
 
   const typedHosts = useMemo(() => {
-    return hosts
+    return (Array.isArray(hosts) ? hosts : [])
       .map(host => {
         const incidentStats = incidentStatsByHost[host.hostid] || { count: 0, lastChangeClock: 0, highestSeverity: 'not-classified' };
         const type = classifyDeviceType(host);
@@ -503,7 +506,8 @@ export default function App() {
     typedHosts
       .filter(h => h.type === route.deviceType)
       .forEach(device => {
-        let groupNames = (device.groups || []).map(g => (g?.name || '').trim()).filter(Boolean);
+        const deviceGroups = Array.isArray(device.groups) ? device.groups : [];
+        let groupNames = deviceGroups.map(g => (g?.name || '').trim()).filter(Boolean);
         if (groupNames.length === 0) groupNames = ['Ungrouped'];
         const status = device.state;
         groupNames.forEach(groupName => {
