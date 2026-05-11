@@ -684,8 +684,7 @@ export default function App() {
     });
 
     return Object.entries(seeded)
-      .map(([key, value]) => ({ key, ...value }))
-      .filter(item => item.total > 0);
+      .map(([key, value]) => ({ key, ...value }));
   }, [typedHosts]);
 
   const activeIncidents = summary?.problems?.total ?? incidents.length;
