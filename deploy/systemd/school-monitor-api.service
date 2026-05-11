@@ -1,0 +1,18 @@
+[Unit]
+Description=School Monitor API (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/school-monitor/server
+EnvironmentFile=/opt/school-monitor/server/.env
+ExecStart=/usr/bin/node /opt/school-monitor/server/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=School Monitor UI static server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/school-monitor/client
+ExecStart=/usr/bin/npx serve -s /opt/school-monitor/client/build -l 3000
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
