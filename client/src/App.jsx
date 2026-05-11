@@ -271,8 +271,21 @@ export default function App() {
         axios.get('/api/external-status')
       ]);
       setSummary(sumRes.data);
-      setHosts(hostsRes.data);
-      setAlerts(alertsRes.data);
+
+      // Normalize hosts response shape to avoid runtime map errors.
+      const hostsData = hostsRes.data;
+      let normalizedHosts = [];
+      if (Array.isArray(hostsData)) normalizedHosts = hostsData;
+      else if (hostsData && Array.isArray(hostsData.value)) normalizedHosts = hostsData.value;
+      else if (hostsData && Array.isArray(hostsData.hosts)) normalizedHosts = hostsData.hosts;
+      setHosts(normalizedHosts);
+
+      const alertsData = alertsRes.data;
+      let normalizedAlerts = [];
+      if (Array.isArray(alertsData)) normalizedAlerts = alertsData;
+      else if (alertsData && Array.isArray(alertsData.value)) normalizedAlerts = alertsData.value;
+      else if (alertsData && Array.isArray(alertsData.alerts)) normalizedAlerts = alertsData.alerts;
+      setAlerts(normalizedAlerts);
       // Normalize external-status response shapes:
       // - API may return an array directly
       // - Some clients/tools may wrap the array as { value: [...] }
@@ -313,7 +326,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const hostsById = useMemo(() => Object.fromEntries(hosts.map(h => [h.hostid, h])), [hosts]);
+  const hostsById = useMemo(() => Object.fromEntries((Array.isArray(hosts) ? hosts : []).map(h => [h.hostid, h])), [hosts]);
 
   const incidents = useMemo(() => {
     return alerts.map(alert => {
