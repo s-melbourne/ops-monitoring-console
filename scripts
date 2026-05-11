@@ -1,0 +1,29 @@
+MariaDB [zabbix]> UPDATE users SET passwd=MD5('your_new_password') WHERE alias='Admin';
+ERROR 1054 (42S22): Unknown column 'alias' in 'where clause'
+MariaDB [zabbix]> DESCRIBE users;
++-----------------+---------------------+------+-----+---------+-------+
+| Field           | Type                | Null | Key | Default | Extra |
++-----------------+---------------------+------+-----+---------+-------+
+| userid          | bigint(20) unsigned | NO   | PRI | NULL    |       |
+| username        | varchar(100)        | NO   | UNI |         |       |
+| name            | varchar(100)        | NO   |     |         |       |
+| surname         | varchar(100)        | NO   |     |         |       |
+| passwd          | varchar(60)         | NO   |     |         |       |
+| url             | varchar(2048)       | NO   |     |         |       |
+| autologin       | int(11)             | NO   |     | 0       |       |
+| autologout      | varchar(32)         | NO   |     | 15m     |       |
+| lang            | varchar(7)          | NO   |     | default |       |
+| refresh         | varchar(32)         | NO   |     | 30s     |       |
+| theme           | varchar(128)        | NO   |     | default |       |
+| attempt_failed  | int(11)             | NO   |     | 0       |       |
+| attempt_ip      | varchar(39)         | NO   |     |         |       |
+| attempt_clock   | int(11)             | NO   |     | 0       |       |
+| rows_per_page   | int(11)             | NO   |     | 50      |       |
+| timezone        | varchar(50)         | NO   |     | default |       |
+| roleid          | bigint(20) unsigned | YES  | MUL | NULL    |       |
+| userdirectoryid | bigint(20) unsigned | YES  | MUL | NULL    |       |
+| ts_provisioned  | int(11)             | NO   |     | 0       |       |
++-----------------+---------------------+------+-----+---------+-------+
+19 rows in set (0.141 sec)
+
+MariaDB [zabbix]> 

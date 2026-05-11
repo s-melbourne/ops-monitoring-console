@@ -1,0 +1,39 @@
+{
+  "versionId": "ops-console-policy.v1",
+  "timestamp": "2026-05-06T00:00:00Z",
+  "author": "GitHub Copilot",
+  "changeSummary": "Operational monitoring console contract, navigation model, safety guardrails, and AI advisory limits.",
+  "rollback": {
+    "mode": "one-step",
+    "instructions": "Revert App.jsx and index.css to the previous revision and keep this policy file as an immutable reference.",
+    "preserveIncidentVisibility": true,
+    "disableAiFirst": true
+  },
+  "navigation": {
+    "dashboard": "/",
+    "incidents": "/incidents",
+    "entities": "/entities",
+    "drawerDeepLinking": true,
+    "scopeReducingCardsOnly": true
+  },
+  "ai": {
+    "enabled": false,
+    "mode": "advisory-only",
+    "killSwitch": "disable-ai-features-without-redeploy",
+    "allowed": [
+      "explain incidents",
+      "summarise timelines",
+      "suggest possible causes with evidence",
+      "recommend investigative steps",
+      "surface runbooks"
+    ],
+    "forbidden": [
+      "execute commands",
+      "modify configuration",
+      "restart services",
+      "silence alerts",
+      "access credentials",
+      "invent data"
+    ]
+  }
+}

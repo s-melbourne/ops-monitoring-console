@@ -1125,12 +1125,23 @@ export default function App() {
                         }
 
                         if (route.deviceType !== 'jamf' && !route.group) {
+                          // Debug: log typeGroups state
+                          if (!Array.isArray(typeGroups)) {
+                            console.error('ERROR: typeGroups is not an array', {
+                              typeGroups,
+                              type: typeof typeGroups,
+                              isArray: Array.isArray(typeGroups),
+                              route,
+                              typedHostsLength: typedHosts.length
+                            });
+                          }
+
                           return (
                             <div className="ops-list-panel min-h-0 h-full w-full">
                               <div className="ops-list-scroll p-1">
                                 <div className="space-y-3 p-1">
                                   <div className="grid gap-3 sm:grid-cols-2">
-                                    {typeGroups.map(group => (
+                                    {(typeGroups || []).map(group => (
                                       <button
                                         key={group.groupName}
                                         className="ops-card text-left"
