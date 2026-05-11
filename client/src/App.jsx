@@ -1141,17 +1141,6 @@ export default function App() {
                         }
 
                         if (route.deviceType !== 'jamf' && !route.group) {
-                          // Debug: log typeGroups state
-                          if (!Array.isArray(typeGroups)) {
-                            console.error('ERROR: typeGroups is not an array', {
-                              typeGroups,
-                              type: typeof typeGroups,
-                              isArray: Array.isArray(typeGroups),
-                              route,
-                              typedHostsLength: typedHosts.length
-                            });
-                          }
-
                           return (
                             <div className="ops-list-panel min-h-0 h-full w-full">
                               <div className="ops-list-scroll p-1">
@@ -1177,6 +1166,27 @@ export default function App() {
                                       </button>
                                     ))}
                                     {typeGroups.length === 0 && <div className="ops-empty sm:col-span-2">no groups found</div>}
+                                  </div>
+
+                                  <div className="mt-4 rounded-2xl border border-white/10 bg-slate-950/35 px-2 py-2">
+                                    <p className="px-2 py-1 text-xs uppercase tracking-[0.2em] text-slate-500">Devices</p>
+                                    {(nonJamfDevicesInGroup || []).map(device => (
+                                      <button
+                                        key={device.hostid}
+                                        type="button"
+                                        onClick={() => setRoute({ page: 'entities', selectedDevice: String(device.hostid) })}
+                                        className={`ops-list-row ${route.selectedDevice === String(device.hostid) ? 'ops-list-row-active' : ''}`}
+                                      >
+                                        <div className="flex items-center gap-3">
+                                          <span className={`status-dot ${stateDotClass(device.state)}`} />
+                                          <span className="ops-row-title">{device.name || device.host}</span>
+                                        </div>
+                                        <span className="ops-row-meta">{device.type}</span>
+                                        <span className="ops-row-context">{getPrimaryIp(device)} - {getPrimaryRole(device)} - uptime {formatUptime(device.uptimeSeconds)} - {device.incidentCount} incidents</span>
+                                        <span className="ops-row-time">{formatRecordedChange(device.lastChangeClock)}</span>
+                                      </button>
+                                    ))}
+                                    {nonJamfDevicesInGroup.length === 0 && <div className="ops-empty">no entities in current scope</div>}
                                   </div>
                                 </div>
                               </div>
