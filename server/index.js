@@ -202,24 +202,54 @@ async function enrichJamfStatusForHosts(hosts) {
       output: ['hostid', 'lastvalue', 'lastclock']
     });
 
+    // Fetch any uptime-like items (broad search) and include the key to decide conversion
     const uptimeItems = await zabbix.call('item.get', {
       hostids: hostIds,
-      search: { key_: 'system.uptime' },
-      output: ['hostid', 'lastvalue', 'lastclock']
+      search: { key_: 'uptime' },
+      output: ['hostid', 'lastvalue', 'lastclock', 'key_'],
+      limit: 1000
     });
 
     const jamfMap = Object.fromEntries((jamfItems || []).map(i => [String(i.hostid), i]));
     const jamfGroupMap = Object.fromEntries((jamfGroupItems || []).map(i => [String(i.hostid), i]));
     const jamfLastSeenAgeMap = Object.fromEntries((jamfLastSeenAgeItems || []).map(i => [String(i.hostid), i]));
     const jamfLastSeenMap = Object.fromEntries((jamfLastSeenItems || []).map(i => [String(i.hostid), i]));
-    const uptimeMap = Object.fromEntries((uptimeItems || []).map(i => [String(i.hostid), i]));
+
+    // Group uptime items by host so we can pick the best candidate per host
+    const uptimeByHost = {};
+    (uptimeItems || []).forEach(i => {
+      const hid = String(i.hostid);
+      uptimeByHost[hid] = uptimeByHost[hid] || [];
+      uptimeByHost[hid].push(i);
+    });
 
     return hosts.map(h => {
       const jamfItem = jamfMap[String(h.hostid)] || null;
       const jamfGroupItem = jamfGroupMap[String(h.hostid)] || null;
       const jamfLastSeenAgeItem = jamfLastSeenAgeMap[String(h.hostid)] || null;
       const jamfLastSeenItem = jamfLastSeenMap[String(h.hostid)] || null;
-      const uptimeItem = uptimeMap[String(h.hostid)] || null;
+      const uptimeCandidates = uptimeByHost[String(h.hostid)] || [];
+
+      let uptimeSeconds = null;
+      let uptimeUpdatedAt = null;
+
+      if (uptimeCandidates.length > 0) {
+        // prefer items with keys that explicitly look like sysUptime/system.uptime
+        uptimeCandidates.sort((a, b) => (Number(b.lastclock || 0) - Number(a.lastclock || 0)));
+        let chosen = uptimeCandidates.find(it => /sysUptime|system\.uptime|sys\.?up/i.test(it.key_)) || uptimeCandidates[0];
+        const raw = chosen?.lastvalue;
+        const key = chosen?.key_ || '';
+        const val = raw != null && raw !== '' ? Number(raw) : NaN;
+        if (!isNaN(val)) {
+          if (/sysUptime|sys\.?up/i.test(key)) {
+            // Zabbix `sysUptime` is commonly in hundredths of seconds
+            uptimeSeconds = Math.floor(val / 100);
+          } else {
+            uptimeSeconds = Math.floor(val);
+          }
+          uptimeUpdatedAt = chosen?.lastclock ? Number(chosen.lastclock) : null;
+        }
+      }
 
       return {
         ...h,
@@ -232,8 +262,8 @@ async function enrichJamfStatusForHosts(hosts) {
         'jamf.device.lastseen.age.updatedAt': jamfLastSeenAgeItem?.lastclock ? Number(jamfLastSeenAgeItem.lastclock) : null,
         'jamf.device.lastseen': jamfLastSeenItem?.lastvalue || null,
         'jamf.device.lastseen.updatedAt': jamfLastSeenItem?.lastclock ? Number(jamfLastSeenItem.lastclock) : null,
-        uptimeSeconds: uptimeItem?.lastvalue ? Number(uptimeItem.lastvalue) : null,
-        uptimeUpdatedAt: uptimeItem?.lastclock ? Number(uptimeItem.lastclock) : null
+        uptimeSeconds,
+        uptimeUpdatedAt
       };
     });
   } catch (err) {
