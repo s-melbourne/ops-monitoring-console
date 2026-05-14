@@ -1,6 +1,6 @@
 # Production Migration Runbook (USB Workspace -> Live Zabbix Server)
 
-This runbook migrates the existing School Monitor app to production without redesigning or changing data models.
+This runbook migrates the existing Endpoint Monitoring Console app to production without redesigning or changing data models.
 
 ## 1) Source Control Preparation (local workstation)
 
@@ -32,9 +32,9 @@ git push -u origin main
 ## 2) Clone and Build on the Zabbix Server
 
 ```bash
-sudo mkdir -p /opt/school-monitor
-sudo chown -R $USER:$USER /opt/school-monitor
-cd /opt/school-monitor
+sudo mkdir -p /opt/endpoint-monitoring-console-prod
+sudo chown -R $USER:$USER /opt/endpoint-monitoring-console-prod
+cd /opt/endpoint-monitoring-console-prod
 git clone <YOUR_GIT_REMOTE_URL> .
 
 npm ci
@@ -47,8 +47,8 @@ cd client && npm ci && npm run build && cd ..
 Create the production environment file from template:
 
 ```bash
-cp /opt/school-monitor/server/.env.example /opt/school-monitor/server/.env
-nano /opt/school-monitor/server/.env
+cp /opt/endpoint-monitoring-console-prod/server/.env.example /opt/endpoint-monitoring-console-prod/server/.env
+nano /opt/endpoint-monitoring-console-prod/server/.env
 ```
 
 Set at minimum:
@@ -77,8 +77,8 @@ sudo npm install -g serve
 Install service units:
 
 ```bash
-sudo cp /opt/school-monitor/deploy/systemd/school-monitor-api.service /etc/systemd/system/
-sudo cp /opt/school-monitor/deploy/systemd/school-monitor-ui.service /etc/systemd/system/
+sudo cp /opt/endpoint-monitoring-console-prod/deploy/systemd/school-monitor-api.service /etc/systemd/system/
+sudo cp /opt/endpoint-monitoring-console-prod/deploy/systemd/school-monitor-ui.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now school-monitor-api
 sudo systemctl enable --now school-monitor-ui
@@ -129,7 +129,7 @@ git push origin feature/<change>
 Deploy only from reviewed commits:
 
 ```bash
-cd /opt/school-monitor
+cd /opt/endpoint-monitoring-console-prod
 git fetch --all
 git checkout main
 git pull

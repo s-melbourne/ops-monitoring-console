@@ -1,5 +1,5 @@
 {
-  "name": "school-monitor-server",
+  "name": "endpoint-monitoring-console-server",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {

@@ -1,15 +1,15 @@
 [Unit]
-Description=School Monitor UI static server
+Description=Endpoint Monitoring Console UI static server
 After=network.target
 
 [Service]
 Type=simple
 User=schoolmon
 Group=schoolmon
-WorkingDirectory=/opt/school-monitor/server
+WorkingDirectory=/opt/endpoint-monitoring-console-prod/server
 Environment=UI_PORT=8080
 Environment=API_BASE_URL=http://127.0.0.1:3001
-ExecStart=/usr/bin/node /opt/school-monitor/server/uiGateway.js
+ExecStart=/usr/bin/node /opt/endpoint-monitoring-console-prod/server/uiGateway.js
 Restart=always
 RestartSec=5
 StandardOutput=journal

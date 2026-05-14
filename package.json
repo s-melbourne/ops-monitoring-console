@@ -1,5 +1,5 @@
 {
-  "name": "school-monitor",
+  "name": "endpoint-monitoring-console",
   "version": "1.0.0",
   "scripts": {
     "install:all": "cd server && npm install && cd ../client && npm install",

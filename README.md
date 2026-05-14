@@ -1,6 +1,6 @@
-# School Monitor (Zabbix Operations Console)
+# Endpoint Monitoring Console (Zabbix Operations Console)
 
-School Monitor is a full-stack operations dashboard for IT teams to view live infrastructure health from Zabbix and external status pages in one place.
+Endpoint Monitoring Console is a full-stack operations dashboard for IT teams to view live infrastructure health from Zabbix and external status pages in one place.
 
 It combines:
 - Device visibility (online, offline, unknown)

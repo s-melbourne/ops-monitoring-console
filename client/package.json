@@ -1,5 +1,5 @@
 {
-  "name": "school-monitor-client",
+  "name": "endpoint-monitoring-console-client",
   "version": "1.0.0",
   "private": true,
   "dependencies": {

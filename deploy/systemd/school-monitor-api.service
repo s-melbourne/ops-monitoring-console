@@ -1,14 +1,14 @@
 [Unit]
-Description=School Monitor API (Node.js)
+Description=Endpoint Monitoring Console API (Node.js)
 After=network.target
 
 [Service]
 Type=simple
 User=www-data
 Group=www-data
-WorkingDirectory=/opt/school-monitor/server
-EnvironmentFile=/opt/school-monitor/server/.env
-ExecStart=/usr/bin/node /opt/school-monitor/server/index.js
+WorkingDirectory=/opt/endpoint-monitoring-console-prod/server
+EnvironmentFile=/opt/endpoint-monitoring-console-prod/server/.env
+ExecStart=/usr/bin/node /opt/endpoint-monitoring-console-prod/server/index.js
 Restart=always
 RestartSec=5
 StandardOutput=journal

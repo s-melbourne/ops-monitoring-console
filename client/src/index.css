@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap");
 
 :root {
   --bg: #07111f;
@@ -14,13 +14,23 @@
   --muted: #94a3b8;
   --accent: #67e8f9;
   --accent-2: #fbbf24;
+  --rail-collapsed: 56px;
+  --rail-expanded: 56px;
 }
 
 html {
   min-height: 100%;
   background:
-    radial-gradient(circle at top left, rgba(34, 211, 238, 0.15), transparent 28%),
-    radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.12), transparent 26%),
+    radial-gradient(
+      circle at top left,
+      rgba(34, 211, 238, 0.15),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(251, 191, 36, 0.12),
+      transparent 26%
+    ),
     linear-gradient(180deg, #08111d 0%, #07111f 50%, #050d18 100%);
 }
 
@@ -28,7 +38,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
   background: transparent;
 }
 
@@ -38,7 +48,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 #root {
@@ -54,7 +64,11 @@ h6 {
   position: relative;
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: linear-gradient(180deg, rgba(15, 28, 47, 0.94) 0%, rgba(9, 19, 34, 0.9) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(15, 28, 47, 0.94) 0%,
+    rgba(9, 19, 34, 0.9) 100%
+  );
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(18px);
 }
@@ -64,7 +78,10 @@ h6 {
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(180deg, rgba(17, 30, 48, 0.84), rgba(10, 22, 38, 0.92));
-  background-size: 28px 28px, 28px 28px, auto;
+  background-size:
+    28px 28px,
+    28px 28px,
+    auto;
 }
 
 .hero-stat {
@@ -82,7 +99,7 @@ h6 {
 
 .hero-stat-value {
   margin-top: 0.85rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2.45rem;
   line-height: 1;
   font-weight: 700;
@@ -109,7 +126,11 @@ h6 {
 }
 
 .operational-header {
-  background: linear-gradient(180deg, rgba(10, 20, 34, 0.94) 0%, rgba(8, 16, 29, 0.94) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 20, 34, 0.94) 0%,
+    rgba(8, 16, 29, 0.94) 100%
+  );
 }
 
 .ops-kpi {
@@ -118,7 +139,9 @@ h6 {
   background: rgba(7, 13, 23, 0.75);
   padding: 0.6rem 0.7rem;
   text-align: left;
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
 }
 
 .ops-kpi:hover {
@@ -137,7 +160,7 @@ h6 {
 .ops-kpi-value {
   display: block;
   margin-top: 0.35rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.5rem;
   line-height: 1;
   font-weight: 600;
@@ -204,7 +227,10 @@ h6 {
 .ops-list-row {
   display: grid;
   width: 100%;
-  grid-template-columns: minmax(0, 1.8fr) minmax(80px, 0.8fr) minmax(0, 1.6fr) minmax(60px, 0.5fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(80px, 0.8fr) minmax(
+      0,
+      1.6fr
+    ) minmax(60px, 0.5fr);
   gap: 0.5rem;
   align-items: center;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
@@ -344,4 +370,208 @@ h6 {
   min-height: 12rem;
   color: #94a3b8;
   font-size: 0.85rem;
+}
+
+.dashboard-frame {
+  position: relative;
+}
+
+.dashboard-stage {
+  min-height: 100vh;
+  width: 100%;
+  margin-left: 0;
+  padding-left: var(--rail-collapsed);
+  transition: padding-left 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Keep primary header under the sidebar rail so the rail stays visually on top */
+.operational-header {
+  position: relative;
+  z-index: 1;
+}
+
+.system-rail {
+  --rail-collapsed: 56px;
+  --rail-expanded: 180px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  width: var(--rail-collapsed);
+  height: 100vh;
+  flex-direction: column;
+  align-items: stretch;
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 26, 44, 0.9) 0%,
+    rgba(10, 20, 36, 0.94) 100%
+  );
+  box-shadow: 16px 0 42px rgba(0, 0, 0, 0.18);
+  transition:
+    width 220ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+  overflow: visible;
+  backdrop-filter: blur(8px);
+}
+
+.system-rail.system-rail-expanded {
+  width: var(--rail-expanded);
+  border-right-color: rgba(148, 163, 184, 0.26);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 42, 68, 0.95) 0%,
+    rgba(18, 34, 56, 0.97) 100%
+  );
+  box-shadow:
+    22px 0 54px rgba(0, 0, 0, 0.24),
+    inset -1px 0 0 rgba(226, 232, 240, 0.08);
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  padding: 8px 6px;
+}
+
+.rail-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: #cbd5e1;
+  text-align: left;
+  padding: 8px 6px;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  justify-content: center; /* collapsed default */
+}
+
+.system-rail.system-rail-expanded .rail-item {
+  justify-content: flex-start;
+}
+
+.system-rail.system-rail-expanded .rail-item:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.rail-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: rgba(226, 236, 248, 0.78);
+}
+
+.rail-icon i {
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.84;
+  transition:
+    opacity 160ms ease,
+    color 160ms ease;
+}
+
+.rail-label {
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  transition:
+    max-width 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 200ms ease,
+    margin 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.system-rail.system-rail-expanded .rail-label {
+  max-width: 110px;
+  opacity: 1;
+  margin-left: 6px;
+  color: #e6edf8;
+}
+
+.rail-item:hover {
+  background: rgba(148, 163, 184, 0.06);
+  color: #f8fafc;
+}
+
+.rail-item:hover .rail-icon i {
+  opacity: 1;
+}
+
+.rail-item-active {
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.06),
+    rgba(34, 211, 238, 0.03)
+  );
+  color: #e6feff;
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.06);
+}
+
+.rail-item-active::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.95),
+    rgba(125, 211, 252, 0.9)
+  );
+}
+
+.rail-item-active .rail-icon i {
+  color: rgba(150, 241, 255, 0.95);
+  opacity: 1;
+}
+
+.rail-bottom {
+  position: relative;
+  margin-top: auto;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.rail-logout {
+  border: 0;
+  color: #cbd5e1;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .dashboard-stage {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 3.3rem;
+  }
+
+  .system-rail {
+    width: 3.3rem;
+  }
+
+  .system-rail {
+    --rail-expanded: 3.3rem;
+  }
 }

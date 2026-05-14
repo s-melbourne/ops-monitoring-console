@@ -1,22 +1,24 @@
-import { useState } from 'react';
-import axios from 'axios';
+import { useState } from "react";
+import axios from "axios";
 
 export default function Login({ onLoginSuccess }) {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
-      await axios.post('/api/login', { username, password });
+      await axios.post("/api/login", { username, password });
       onLoginSuccess?.();
     } catch (requestError) {
-      const message = requestError?.response?.data?.error || 'Login failed. Please check your credentials.';
+      const message =
+        requestError?.response?.data?.error ||
+        "Login failed. Please check your credentials.";
       setError(message);
     } finally {
       setLoading(false);
@@ -55,7 +57,9 @@ export default function Login({ onLoginSuccess }) {
           </label>
 
           {error ? (
-            <p className="rounded-lg border border-rose-500/50 bg-rose-900/30 px-3 py-2 text-sm text-rose-200">{error}</p>
+            <p className="rounded-lg border border-rose-500/50 bg-rose-900/30 px-3 py-2 text-sm text-rose-200">
+              {error}
+            </p>
           ) : null}
 
           <button
@@ -63,7 +67,7 @@ export default function Login({ onLoginSuccess }) {
             disabled={loading}
             className="w-full rounded-lg bg-slate-100 px-4 py-2 font-medium text-slate-900 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? 'Signing in...' : 'Sign in'}
+            {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
       </section>
