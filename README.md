@@ -2,6 +2,13 @@
 
 Endpoint Monitoring Console is a full-stack operations dashboard for IT teams to view live infrastructure health from Zabbix and external status pages in one place.
 
+## Tech Stack
+
+- **Frontend:** React 18, Axios, Tailwind CSS (`client`)
+- **Backend:** Node.js (18+/20+), Express, Axios (`server`)
+- **Data source:** Zabbix JSON-RPC API
+- **Build & tooling:** npm, react-scripts
+
 It combines:
 - Device visibility (online, offline, unknown)
 - Active incident tracking (severity-based)
@@ -62,7 +69,14 @@ Runtime flow:
 
 ## Environment Variables
 
-Create or update `server/.env`:
+Create or update `server/.env` (copy the example and edit the secrets; do NOT commit `server/.env`):
+
+```bash
+cp server/.env.example server/.env
+# Edit server/.env and set production secrets (do NOT commit)
+```
+
+Then create or update `server/.env`:
 
 ```env
 ZABBIX_URL=http://your-zabbix-host/zabbix/api_jsonrpc.php

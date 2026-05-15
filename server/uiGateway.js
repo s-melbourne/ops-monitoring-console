@@ -42,6 +42,8 @@ app.get("*", (req, res) => {
 });
 
 app.listen(UI_PORT, "0.0.0.0", () => {
-  console.log(`UI gateway listening on port ${UI_PORT}`);
-  console.log(`Proxying /api to ${API_BASE_URL}`);
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`UI gateway listening on port ${UI_PORT}`);
+    console.log(`Proxying /api to ${API_BASE_URL}`);
+  }
 });
